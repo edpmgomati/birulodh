@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Courses Academy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #0a2540;
+            color: white;
+            padding: 15px 0;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+        }
+
+        .logo {
+            float: left;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav {
+            float: right;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li {
+            display: inline;
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        nav ul li a:hover {
+            color: #00c6ff;
+        }
+
+        header::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(to right, #0072ff, #00c6ff);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: #0a2540;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .btn:hover {
+            background-color: #061a2b;
+        }
+
+        /* Sections */
+        section {
+            padding: 50px 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            flex: 1;
+            min-width: 250px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a2540;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer a {
+            color: #00c6ff;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            nav {
+                float: none;
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            .logo {
+                float: none;
+                text-align: center;
+            }
+
+            nav ul li {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">IT Academy</div>
+            <nav>
+                <ul>
+                   
+		li><a href="index.html">Home</a></li>
+		<li><a href="aboutus.html">About</a></li>
+		<li><a href="contactus.html">Contact Us</a></li>
+		<li><a href="course.html">Courses</a></li>
+		<li><a href="Blogs.html">Blog</a></li>
+		<li><a href="imagesvideos.html">Gallery</a></li>
+
+		<li><a href="imagesvideos.html">policy</a></li>
+
+
+
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>Upgrade Your IT Skills</h1>
+        <p>Learn programming, cloud, AI, and more from industry experts</p>
+        <a href="#" class="btn">Explore Courses</a>
+    </div>
+
+    <!-- About -->
+    <section>
+        <div class="container">
+            <h2>About Us</h2>
+            <p style="text-align:center; max-width:700px; margin:auto;">
+                We provide industry-focused IT training programs designed to help professionals and students build real-world skills.
+            </p>
+        </div>
+    </section>
+
+    <!-- Courses -->
+    <section>
+        <div class="container">
+            <h2>Popular Courses</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Web Development</h3>
+                    <p>Learn HTML, CSS, JavaScript and frameworks.</p>
+                </div>
+
+ 		<div class="grid">
+                <div class="card">
+                    <h3>DBMS</h3>
+                    <p>Sql Server ,Oracle.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Software Develioment</h3>
+                    <p>Python, vb.net ,Sql server,Reporting tools .</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section>
+        <div class="container">
+            <h2>Latest Blog</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Top 10 Programming Languages</h3>
+                    <p>Explore the most in-demand programming languages.</p>
+                </div>
+                <div class="card">
+                    <h3>Future of AI</h3>
+                    <p>How artificial intelligence is shaping industries.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section>
+        <div class="container">
+            <h2>Contact Us</h2>
+            <p style="text-align:center;">Email:birulodh@gmail.com | Phone: +91 9862071009</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 IT Academy. All rights reserved.</p>
+        <p>
+            <a href="#">Home</a> |
+            <a href="#">About</a> |
+            <a href="#">Courses</a> |
+            <a href="#">Blog</a> |
+            <a href="#">Contact</a> |
+            <a href="#">Policy</a>
+        </p>
+    </footer>
+
+</body>
+</html>

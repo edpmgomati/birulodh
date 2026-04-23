@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Corporate Blog System</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    background: #eef1f5;
+}
+
+/* HEADER + NAV */
+header {
+    background: #1f2d3d;
+    padding: 15px 40px;
+    color: white;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.menu a:hover {
+    color: #00c0ef;
+}
+
+/* MAIN CONTAINER */
+.container {
+    width: 85%;
+    margin: 30px auto;
+}
+
+/* BLOG FORM */
+.form-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* INPUTS */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* BUTTON */
+button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* BLOG GRID */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* BLOG CARD */
+.blog-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.blog-card h3 {
+    margin-top: 0;
+}
+
+.date {
+    font-size: 12px;
+    color: gray;
+    margin-bottom: 10px;
+}
+
+/* DELETE BUTTON */
+.delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e74c3c;
+}
+
+/* FOOTER */
+footer {
+    background: #1f2d3d;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    margin-top: 30px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="navbar">
+        <div class="logo">My Software Firm</div>
+        <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+	<li><a href="aboutus.html">About</a></li>
+	<li><a href="contactus.html">Contact Us</a></li>
+	<li><a href="course.html">Courses</a></li>
+	<li><a href="Blogs.html">Blog</a></li>
+	<li><a href="imagesvideos.html">Gallery</a></li>
+
+	<li><a href="imagesvideos.html">policy</a></li>
+
+
+
+    </div>
+</header>
+
+<div class="container">
+
+```
+<!-- CREATE BLOG -->
+<div class="form-card">
+    <h2>Create Blog</h2>
+    <input type="text" id="title" placeholder="Enter blog title">
+    <textarea id="content" rows="6" placeholder="Write your blog content..."></textarea>
+    <button onclick="addBlog()">Publish Blog</button>
+</div>
+
+<!-- BLOG DISPLAY -->
+<div class="blog-grid" id="blogList"></div>
+```
+
+</div>
+
+<footer>
+    © 2026 My Software Firm | Corporate Blog System
+</footer>
+
+<script>
+let blogs = JSON.parse(localStorage.getItem("blogs")) || [];
+
+function saveBlogs() {
+    localStorage.setItem("blogs", JSON.stringify(blogs));
+}
+
+function addBlog() {
+    const title = document.getElementById("title").value;
+    const content = document.getElementById("content").value;
+
+    if (!title || !content) {
+        alert("Fill all fields");
+        return;
+    }
+
+    const blog = {
+        id: Date.now(),
+        title,
+        content,
+        date: new Date().toLocaleString()
+    };
+
+    blogs.push(blog);
+
+    // Sort latest first
+    blogs.sort((a, b) => b.id - a.id);
+
+    saveBlogs();
+    displayBlogs();
+
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+}
+
+function deleteBlog(id) {
+    blogs = blogs.filter(blog => blog.id !== id);
+    saveBlogs();
+    displayBlogs();
+}
+
+function displayBlogs() {
+    const blogList = document.getElementById("blogList");
+    blogList.innerHTML = "";
+
+    blogs.forEach(blog => {
+        const card = document.createElement("div");
+        card.className = "blog-card";
+
+        const title = document.createElement("h3");
+        title.textContent = blog.title;
+
+        const date = document.createElement("div");
+        date.className = "date";
+        date.textContent = blog.date;
+
+        const content = document.createElement("p");
+        content.textContent = blog.content;
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "delete-btn";
+        delBtn.textContent = "X";
+        delBtn.onclick = () => deleteBlog(blog.id);
+
+        card.appendChild(delBtn);
+        card.appendChild(title);
+        card.appendChild(date);
+        card.appendChild(content);
+
+        blogList.appendChild(card);
+    });
+}
+
+displayBlogs();
+</script>
+
+</body>
+</html>
